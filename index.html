@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Soul</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Georgia', serif;
+}
+
+body{
+  min-height:100vh;
+  background:url('background.jpg') no-repeat center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  width:92%;
+  max-width:420px;
+  color:#fff;
+  text-align:center;
+}
+
+.btn{
+  background:#e60026;
+  color:#fff;
+  border:none;
+  padding:14px 26px;
+  border-radius:35px;
+  font-size:18px;
+  margin-top:22px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,0,0.7);
+}
+
+.step{display:none}
+.step.active{display:block; animation:fade 1s}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.9)}
+  to{opacity:1; transform:scale(1)}
+}
+
+/* flower + heart rain */
+.rain{
+  position:fixed;
+  top:-30px;
+  font-size:24px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh); opacity:0}
+}
+
+/* images */
+.img-box{
+  width:100%;
+  margin-top:18px;
+  border-radius:16px;
+  box-shadow:0 0 25px rgba(255,0,0,0.6);
+}
+
+/* romantic text */
+.love-text{
+  margin-top:15px;
+  padding:18px;
+  background:rgba(0,0,0,0.6);
+  border-radius:14px;
+  line-height:1.7;
+  font-size:15.5px;
+}
+
+/* last text */
+.final-text{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  font-size:26px;
+  font-family:'Brush Script MT', cursive;
+  color:#ff2d55;
+  text-shadow:0 0 15px red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<audio autoplay loop>
+  <source src="sajna-darshan-raval-dharal-surelia-official-video-1_EKs47h40.mp3">
+</audio>
+
+<div class="container">
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+  <h2>💖 My Soul 💖</h2>
+  <button class="btn" onclick="openStep2()">💘 Enter My Heart 💘</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+
+  <img src="Mine.jpg" class="img-box">
+
+  <div class="love-text">
+    Reenu ❤️  
+    <br><br>
+    Main sab kuch jaante hue bhi tumse pyar kar baitha…  
+    shayad ye meri zindagi ka sabse khoobsurat ehsaas hai.  
+    <br><br>
+    Tum pyar par yakeen nahi karti,  
+    phir bhi maine tumhe uss dil se chaha  
+    jo dil aaj tak kisi aur ke liye dhadka hi nahi.  
+    <br><br>
+    Mujh par bharosa karo Reenu ❤️  
+    main zindagi bhar tumhara saath dunga.  
+    <br><br>
+    <b>I Really Love You Reenu ❤️</b>
+  </div>
+
+  <button class="btn" onclick="startNext()">Next ❤️</button>
+
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3" style="position:relative">
+  <img id="slideImg" class="img-box">
+  <div id="finalText" class="final-text" style="display:none">
+    I Love You Babu ❤️
+  </div>
+</div>
+
+</div>
+
+<script>
+function rain(){
+  for(let i=0;i<50;i++){
+    let e=document.createElement("div");
+    e.className="rain";
+    e.innerHTML=Math.random()>0.5?"🌸":"❤️";
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6000);
+  }
+}
+
+function openStep2(){
+  document.getElementById("step1").classList.remove("active");
+  document.getElementById("step2").classList.add("active");
+  rain();
+}
+
+function startNext(){
+  document.getElementById("step2").classList.remove("active");
+  document.getElementById("step3").classList.add("active");
+
+  let img=document.getElementById("slideImg");
+  img.src="page1.jpg";
+  rain();
+
+  setTimeout(()=>{
+    img.src="download.jpg";
+    rain();
+    document.getElementById("finalText").style.display="block";
+  },5000);
+}
+</script>
+
+</body>
+</html>
